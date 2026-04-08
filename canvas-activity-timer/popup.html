@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas Activity Timer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <h1>Canvas Activity Timer</h1>
+      <p id="detected-time">Detected time: loading...</p>
+
+      <label for="minutes-input">Minutes override</label>
+      <input id="minutes-input" type="number" min="1" step="1" value="30" />
+
+      <button id="show-timer" type="button">Show Timer</button>
+      <p id="status" class="status"></p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
