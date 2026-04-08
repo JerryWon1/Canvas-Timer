@@ -1,22 +1,83 @@
 #canvas-activity-timer {
+  --cat-theme: #111827;
+  --cat-theme-soft: rgba(17, 24, 39, 0.14);
+  --cat-theme-mid: rgba(17, 24, 39, 0.25);
+  --cat-theme-strong: rgba(17, 24, 39, 0.85);
   position: fixed;
-  top: 16px;
-  right: 16px;
   z-index: 2147483647;
-  width: 220px;
-  padding: 14px;
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  width: 260px;
+  height: 220px;
+  min-width: 220px;
+  min-height: 220px;
+  padding: 14px 14px 12px;
+  border: 3px solid var(--cat-theme-mid);
   border-radius: 14px;
   background: #ffffff;
   color: #111827;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
   font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+  user-select: none;
+  overflow: hidden;
 }
 
 #canvas-activity-timer .cat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 14px;
   font-weight: 700;
   margin-bottom: 10px;
+  cursor: move;
+}
+
+#canvas-activity-timer .cat-title {
+  padding-right: 10px;
+}
+
+#canvas-activity-timer .cat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#canvas-activity-timer .cat-color-input {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--cat-theme-mid);
+  border-radius: 6px;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+#canvas-activity-timer .cat-color-input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+#canvas-activity-timer .cat-color-input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 5px;
+}
+
+#canvas-activity-timer .cat-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#canvas-activity-timer .cat-close:hover {
+  background: var(--cat-theme-soft);
+  color: var(--cat-theme);
 }
 
 #canvas-activity-timer .cat-time {
@@ -25,6 +86,7 @@
   line-height: 1;
   margin-bottom: 12px;
   letter-spacing: -0.03em;
+  cursor: pointer;
 }
 
 #canvas-activity-timer .cat-controls {
@@ -35,10 +97,10 @@
 
 #canvas-activity-timer button {
   appearance: none;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--cat-theme-mid);
   border-radius: 10px;
-  background: #f9fafb;
-  color: #111827;
+  background: var(--cat-theme-soft);
+  color: var(--cat-theme);
   font-size: 13px;
   font-weight: 600;
   padding: 8px 10px;
@@ -46,10 +108,49 @@
 }
 
 #canvas-activity-timer button:hover {
-  background: #f3f4f6;
+  background: var(--cat-theme-mid);
 }
 
 #canvas-activity-timer button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+#canvas-activity-timer .cat-resize-handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: transparent;
+}
+
+#canvas-activity-timer .cat-resize-nw,
+#canvas-activity-timer .cat-resize-ne,
+#canvas-activity-timer .cat-resize-sw,
+#canvas-activity-timer .cat-resize-se {
+  bottom: auto;
+  right: auto;
+}
+
+#canvas-activity-timer .cat-resize-nw {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+
+#canvas-activity-timer .cat-resize-ne {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+
+#canvas-activity-timer .cat-resize-sw {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}
+
+#canvas-activity-timer .cat-resize-se {
+  right: 0;
+  bottom: 0;
+  cursor: nwse-resize;
 }
